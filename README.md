@@ -41,24 +41,6 @@
 - Режим «встроить в панель задач» зависит от версии Windows. Если на твоей сборке он не работает, отключи его в настройках в разделе «Виджет», тогда виджет будет закреплён поверх окон.
 - Панель задач, расположенная вертикально (Windows 10), поддерживается ограниченно.
 
-## Сборка из исходников
-
-Нужны [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) и Windows.
-
-```
-git clone https://github.com/ТВОЙ_ЛОГИН/MusicDock.git
-cd MusicDock
-dotnet build -c Release
-```
-
-Один самодостаточный exe, который работает без установленного .NET:
-
-```
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
-```
-
-Не включай `PublishTrimmed`: обрезка ломает WPF и системные вызовы Windows.
-
 ## Используемые библиотеки
 
 - [NAudio](https://github.com/naudio/NAudio) (WASAPI): громкость по приложениям.
